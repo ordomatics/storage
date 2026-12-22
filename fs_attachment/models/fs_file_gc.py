@@ -149,7 +149,7 @@ class FsFileGC(models.Model):
                 try:
                     file_path = store_fname.partition("://")[2]
                     fs.rm(file_path)
-                except Exception:
+                except Exception:  # noqa: BLE001
                     _logger.debug("Failed to remove file %s", store_fname)
 
         # delete the records from the table fs_file_gc
